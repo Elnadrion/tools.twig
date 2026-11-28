@@ -5,7 +5,7 @@ namespace Elnadrion\Tools\Twig;
 use Bitrix\Main\Config\Configuration;
 
 /**
- * Класс для более удобного способа доступа к настрокам twig
+ * Класс для более удобного способа доступа к настройкам twig
  * @package Elnadrion\Tools\Twig
  */
 class TwigOptionsStorage implements \ArrayAccess
