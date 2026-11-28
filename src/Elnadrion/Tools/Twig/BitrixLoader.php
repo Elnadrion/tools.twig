@@ -186,7 +186,7 @@ class BitrixLoader extends TwigFilesystemLoader implements TwigLoaderInterface
         }
 
         if ($isComponentPath) {
-            [$siteTemplate, $namespace, $component, $template, $file] = explode(':', (string) $name);
+            [$siteTemplate, $namespace, $component, $template, $file] = array_pad(explode(':', $name), 5, '');
 
             if (empty($template)) {
                 $template = '.default';

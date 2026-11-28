@@ -16,7 +16,7 @@
         "twig/twig": "^3.31.1"
     },
     "require-dev": {
-        "phpunit/phpunit": "^11.5.58",
+        "phpunit/phpunit": "^13.4.8",
         "rector/rector": "^2.9.2",
         "symfony/var-dumper": ">=8.1.12",
         "symplify/easy-coding-standard": "^13.3.25"
