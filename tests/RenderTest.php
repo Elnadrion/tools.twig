@@ -10,18 +10,19 @@ use PHPUnit\Framework\TestCase;
 
 class RenderTest extends TestCase
 {
-    public const TEST_VENDOR_NAME = '__phpunit_twig';
-    public const TEST_COMPONENT_NAME = 'tools.twig';
+    public const string TEST_VENDOR_NAME = '__phpunit_twig';
+    public const string TEST_COMPONENT_NAME = 'tools.twig';
 
-    public const EXPECTED = 'abcd';
+    public const string EXPECTED = 'abcd';
 
     private static ?string $createdVendorDir = null;
     private static array $createdSymlinks = [];
 
+    #[\Override]
     public function setUp(): void
     {
         registerTwigTemplateEngine();
-        (new TwigCacheCleaner(TemplateEngine::getInstance()->getEngine()))->clearAll();
+        new TwigCacheCleaner(TemplateEngine::getInstance()->getEngine())->clearAll();
 
         $componentsDir = $_SERVER['DOCUMENT_ROOT'] . '/bitrix/components';
         $tmpVendorDir = $componentsDir . '/' . self::TEST_VENDOR_NAME;
@@ -44,6 +45,7 @@ class RenderTest extends TestCase
         }
     }
 
+    #[\Override]
     public static function tearDownAfterClass(): void
     {
         foreach (self::$createdSymlinks as $symlink) {

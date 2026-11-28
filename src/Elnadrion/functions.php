@@ -70,7 +70,7 @@ if (class_exists(EventManager::class)) {
         }
 
         try {
-            (new TwigCacheCleaner(TemplateEngine::getInstance()->getEngine()))->clearAll();
+            new TwigCacheCleaner(TemplateEngine::getInstance()->getEngine())->clearAll();
         } catch (CacheDisabledException) {
         }
     }

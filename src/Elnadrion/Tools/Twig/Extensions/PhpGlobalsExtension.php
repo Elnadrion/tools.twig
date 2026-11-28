@@ -17,6 +17,7 @@ class PhpGlobalsExtension extends TwigAbstractExtension implements TwigGlobalsIn
         return 'php_globals_extension';
     }
 
+    #[\Override]
     public function getGlobals(): array
     {
         return [

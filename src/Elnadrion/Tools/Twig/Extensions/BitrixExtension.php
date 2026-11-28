@@ -21,6 +21,7 @@ class BitrixExtension extends TwigAbstractExtension implements TwigGlobalsInterf
         return 'bitrix_extension';
     }
 
+    #[\Override]
     public function getGlobals(): array
     {
         global $APPLICATION, $USER;
@@ -48,6 +49,7 @@ class BitrixExtension extends TwigAbstractExtension implements TwigGlobalsInterf
     /**
      * @return TwigFunction[]
      */
+    #[\Override]
     public function getFunctions(): array
     {
         return [

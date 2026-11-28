@@ -35,6 +35,7 @@ class BitrixLoader extends TwigFilesystemLoader implements TwigLoaderInterface
      * Возвращает исходный код шаблона. Имя шаблона совпадает с ключом кеша,
      * включая начальный слеш в абсолютных путях.
      */
+    #[\Override]
     public function getSourceContext(string $name): Source
     {
         $name = $this->normalizeName($name);
@@ -43,12 +44,14 @@ class BitrixLoader extends TwigFilesystemLoader implements TwigLoaderInterface
         return new Source(file_get_contents($path), $name, $path);
     }
 
+    #[\Override]
     protected function findTemplate(string $name, bool $throw = true): string
     {
         return $this->getSourcePath($name);
     }
 
     /** {@inheritdoc} */
+    #[\Override]
     public function getCacheKey(string $name): string
     {
         return $this->normalizeName($name);
@@ -62,6 +65,7 @@ class BitrixLoader extends TwigFilesystemLoader implements TwigLoaderInterface
      * @param int    $time Время изменения закешированного шаблона
      * @return bool  Актуален ли закешированный шаблон
      */
+    #[\Override]
     public function isFresh(string $name, int $time): bool
     {
         return filemtime($this->getSourcePath($name)) <= $time;
@@ -96,15 +100,12 @@ class BitrixLoader extends TwigFilesystemLoader implements TwigLoaderInterface
 
     protected function getLastRenderedTemplate(): false|string
     {
-        $trace = debug_backtrace();
-        foreach ($trace as $point) {
-            if (isset($point['object']) && ($obj = $point['object']) instanceof Template) {
-                /** @var Template $obj */
-                return $obj->getSourceContext()->getPath();
-            }
-        }
+        $frame = array_find(
+            debug_backtrace(DEBUG_BACKTRACE_PROVIDE_OBJECT | DEBUG_BACKTRACE_IGNORE_ARGS),
+            static fn (array $frame): bool => ($frame['object'] ?? null) instanceof Template,
+        );
 
-        return false;
+        return $frame === null ? false : $frame['object']->getSourceContext()->getPath();
     }
 
     /**

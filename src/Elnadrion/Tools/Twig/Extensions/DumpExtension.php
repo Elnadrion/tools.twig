@@ -13,11 +13,13 @@ class DumpExtension extends TwigAbstractExtension implements TwigGlobalsInterfac
         return 'elnadrion_twig_dump_extension';
     }
 
+    #[\Override]
     public function getGlobals(): array
     {
         return [];
     }
 
+    #[\Override]
     public function getFunctions(): array
     {
         return [

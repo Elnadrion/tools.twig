@@ -13,11 +13,13 @@ class DDExtension extends TwigAbstractExtension implements TwigGlobalsInterface
         return 'elnadrion_twig_dd_extension';
     }
 
+    #[\Override]
     public function getGlobals(): array
     {
         return [];
     }
 
+    #[\Override]
     public function getFunctions(): array
     {
         return [

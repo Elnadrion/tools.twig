@@ -10,14 +10,14 @@ use Bitrix\Main\Config\Configuration;
  */
 class TwigOptionsStorage implements \ArrayAccess
 {
-    private array $options = [];
-
-    private array $configurableKeys = [
+    private const array CONFIGURABLE_KEYS = [
         'debug',
         'charset',
         'cache',
         'use_by_default',
     ];
+
+    private array $options = [];
 
     public function __construct()
     {
@@ -45,7 +45,7 @@ class TwigOptionsStorage implements \ArrayAccess
         if (empty($twigConfig) || !is_array($twigConfig)) {
             $twigConfig = [];
         } else {
-            $twigConfig = array_intersect_key($twigConfig, array_flip($this->configurableKeys));
+            $twigConfig = array_intersect_key($twigConfig, array_flip(self::CONFIGURABLE_KEYS));
         }
 
         $this->options = array_merge($this->getDefaultOptions(), $twigConfig);
@@ -92,21 +92,25 @@ class TwigOptionsStorage implements \ArrayAccess
         return (bool)$this->options['use_by_default'];
     }
 
+    #[\Override]
     public function offsetExists($offset): bool
     {
         return isset($this->options[$offset]);
     }
 
+    #[\Override]
     public function offsetGet($offset): mixed
     {
         return $this->options[$offset];
     }
 
+    #[\Override]
     public function offsetSet($offset, $value): void
     {
         $this->options[ $offset ] = $value;
     }
 
+    #[\Override]
     public function offsetUnset($offset): void
     {
     }

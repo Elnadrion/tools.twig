@@ -13,11 +13,13 @@ class PluralFormExtension extends TwigAbstractExtension implements TwigGlobalsIn
         return 'elnadrion_functions_extension';
     }
 
+    #[\Override]
     public function getGlobals(): array
     {
         return [];
     }
 
+    #[\Override]
     public function getFunctions(): array
     {
         return [
