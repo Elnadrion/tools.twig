@@ -5,6 +5,7 @@ namespace Elnadrion\Tools\Twig;
 use Twig\Error\LoaderError as TwigLoaderError;
 use Twig\Loader\FilesystemLoader as TwigFilesystemLoader;
 use Twig\Loader\LoaderInterface as TwigLoaderInterface;
+use Twig\Source;
 use Twig\Template;
 
 /**
@@ -28,6 +29,18 @@ class BitrixLoader extends TwigFilesystemLoader implements TwigLoaderInterface
     public function getSource(string $name): string
     {
         return file_get_contents($this->getSourcePath($name));
+    }
+
+    /**
+     * Возвращает исходный код шаблона. Имя шаблона совпадает с ключом кеша,
+     * включая начальный слеш в абсолютных путях.
+     */
+    public function getSourceContext(string $name): Source
+    {
+        $name = $this->normalizeName($name);
+        $path = $this->getSourcePath($name);
+
+        return new Source(file_get_contents($path), $name, $path);
     }
 
     protected function findTemplate(string $name, bool $throw = true): string

@@ -15,6 +15,9 @@ class RenderTest extends TestCase
 
     public const EXPECTED = 'abcd';
 
+    private static ?string $createdVendorDir = null;
+    private static array $createdSymlinks = [];
+
     public function setUp(): void
     {
         registerTwigTemplateEngine();
@@ -22,26 +25,35 @@ class RenderTest extends TestCase
 
         $componentsDir = $_SERVER['DOCUMENT_ROOT'] . '/bitrix/components';
         $tmpVendorDir = $componentsDir . '/' . self::TEST_VENDOR_NAME;
-        if (!is_dir($tmpVendorDir) && !mkdir($tmpVendorDir)) {
-            throw new Exception("Can't create tmp dir: `{$tmpVendorDir}`");
+        if (!is_dir($tmpVendorDir)) {
+            if (!mkdir($tmpVendorDir)) {
+                throw new Exception("Can't create tmp dir: `{$tmpVendorDir}`");
+            }
+            self::$createdVendorDir = $tmpVendorDir;
         }
 
         foreach (glob(__DIR__ . '/resources/*', GLOB_ONLYDIR) as $componentDir) {
             $symlink = $tmpVendorDir . '/' . basename($componentDir);
-            if (!file_exists($symlink) && !symlink($componentDir, $symlink)) {
+            if (file_exists($symlink)) {
+                continue;
+            }
+            if (!symlink($componentDir, $symlink)) {
                 throw new Exception("Can't create symlink: `{$symlink}` to `{$componentDir}`");
             }
+            self::$createdSymlinks[] = $symlink;
         }
     }
 
     public static function tearDownAfterClass(): void
     {
-        if (empty($_SERVER['DOCUMENT_ROOT'])) {
-            return;
+        foreach (self::$createdSymlinks as $symlink) {
+            unlink($symlink);
         }
-
-        $tmpDirs = [$_SERVER['DOCUMENT_ROOT'] . '/bitrix/components/' . self::TEST_VENDOR_NAME];
-        array_map('rmdir', array_merge($tmpDirs, glob($tmpDirs[0] . '/*')));
+        self::$createdSymlinks = [];
+        if (self::$createdVendorDir !== null) {
+            rmdir(self::$createdVendorDir);
+            self::$createdVendorDir = null;
+        }
     }
 
     /**
