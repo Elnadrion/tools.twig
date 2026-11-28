@@ -40,9 +40,7 @@ class BitrixExtension extends TwigAbstractExtension implements TwigGlobalsInterf
 
     private function isD7(): bool
     {
-        if ($this->isD7 === null) {
-            $this->isD7 = class_exists('\Bitrix\Main\Application');
-        }
+        $this->isD7 ??= class_exists('\Bitrix\Main\Application');
 
         return $this->isD7;
     }

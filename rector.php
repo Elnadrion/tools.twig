@@ -20,7 +20,7 @@ return static function (RectorConfig $rectorConfig): void {
     ]);
 
     $rectorConfig->skip([
-        \Rector\Strict\Rector\Empty_\DisallowedEmptyRuleFixerRector::class,
+        \Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector::class,
     ]);
 
     $rectorConfig->parallel();

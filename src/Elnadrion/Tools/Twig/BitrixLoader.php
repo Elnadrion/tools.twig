@@ -76,8 +76,8 @@ class BitrixLoader extends TwigFilesystemLoader implements TwigLoaderInterface
     {
         $name = $this->normalizeName($name);
 
-        if (isset(static::$resolved[ $name ])) {
-            return static::$resolved[ $name ];
+        if (isset(self::$resolved[ $name ])) {
+            return self::$resolved[ $name ];
         }
 
         $resolved = '';
@@ -91,7 +91,7 @@ class BitrixLoader extends TwigFilesystemLoader implements TwigLoaderInterface
             throw new TwigLoaderError("Не удалось найти шаблон '{$name}'");
         }
 
-        return static::$resolved[ $name ] = $resolved;
+        return self::$resolved[ $name ] = $resolved;
     }
 
     protected function getLastRenderedTemplate(): false|string
@@ -180,8 +180,8 @@ class BitrixLoader extends TwigFilesystemLoader implements TwigLoaderInterface
         $isComponentPath = str_contains((string)$name, ':');
         $isGlobalPath = str_starts_with((string)$name, '/');
 
-        if (($isComponentPath || $isGlobalPath) && isset(static::$normalized[ $name ])) {
-            return static::$normalized[ $name ];
+        if (($isComponentPath || $isGlobalPath) && isset(self::$normalized[ $name ])) {
+            return self::$normalized[ $name ];
         }
 
         if ($isComponentPath) {
@@ -203,6 +203,6 @@ class BitrixLoader extends TwigFilesystemLoader implements TwigLoaderInterface
             $normalizedName = $lastRendered ? dirname($lastRendered) . '/' . $name : $name;
         }
 
-        return static::$normalized[$name] = $normalizedName;
+        return self::$normalized[$name] = $normalizedName;
     }
 }
